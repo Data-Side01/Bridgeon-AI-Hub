@@ -1,0 +1,132 @@
+{% set _lx_role = role if role in ['student', 'advisor', 'admin'] else 'student' %}
+<button type="button" class="lynx-fab lynx-role-{{ _lx_role }}" data-lynx-toggle data-lynx-role="{{ _lx_role }}" aria-label="Open Lynx AI Assistant" title="Open Lynx AI ({{ _lx_role|capitalize }} Mode)">
+  <span class="lynx-bubble" data-lynx-bubble aria-hidden="true">Try me · Need help?</span>
+  <span class="lynx-stage" aria-hidden="true">
+    <span class="lynx-bot">
+      <svg class="lynx-bot-svg" viewBox="0 0 72 70" width="52" height="51" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lxHead_{{ _lx_role }}" cx="36%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="68%" stop-color="#eef3ff"/>
+            <stop offset="100%" stop-color="#bfcce4"/>
+          </radialGradient>
+          <linearGradient id="lxBody_{{ _lx_role }}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#ccd7eb"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Motion Effects -->
+        <g class="lx-fx-jump">
+          <path d="M18 62 Q22 52 26 48" stroke="var(--lx-glow)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <path d="M13 64 Q18 51 23 46" stroke="var(--lx-accent)" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+        </g>
+        <g class="lx-fx-dust">
+          <ellipse cx="21" cy="67" rx="6" ry="2.6" fill="var(--lx-glow)" opacity=".32"/>
+          <path d="M12 61 L17 59 M10 65 L15 64" stroke="var(--lx-accent)" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <g class="lx-fx-peek">
+          <path d="M55 15 L60 10 M58 20 L64 18" stroke="var(--lx-accent)" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g class="lx-fx-sit">
+          <path d="M58 17 V25 M58 17 L64 15 V23" stroke="var(--lx-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="56.5" cy="25.5" r="2.2" fill="var(--lx-accent)"/>
+          <circle cx="62.5" cy="23.5" r="2.2" fill="var(--lx-accent)"/>
+        </g>
+
+        <!-- Small Hero Cape -->
+        <path class="lx-cape" d="M26 43 C19 45 14 51 11 55 C16 57 22 55 27 51 Z" fill="var(--lx-accent)" stroke="var(--lx-accent-deep)" stroke-width="1.3" stroke-linejoin="round"/>
+
+        <!-- Legs / Boots (bottom touches y=69 flush with button) -->
+        <g class="lx-leg-l" style="transform-origin:29.5px 57px">
+          <rect x="25.2" y="57" width="8.6" height="12" rx="4.2" fill="#ffffff" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+          <rect x="25.2" y="63.8" width="8.6" height="5.2" rx="2.6" fill="var(--lx-accent)"/>
+        </g>
+        <g class="lx-leg-r" style="transform-origin:42.5px 57px">
+          <rect x="38.2" y="57" width="8.6" height="12" rx="4.2" fill="#ffffff" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+          <rect x="38.2" y="63.8" width="8.6" height="5.2" rx="2.6" fill="var(--lx-accent)"/>
+        </g>
+
+        <!-- Left Arm -->
+        <g class="lx-arm-l" style="transform-origin:20px 44px">
+          <rect x="15.5" y="42.5" width="8" height="14" rx="4" fill="url(#lxBody_{{ _lx_role }})" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+          <rect x="16.2" y="42.5" width="6.6" height="4.5" rx="2.2" fill="var(--lx-accent)"/>
+        </g>
+
+        <!-- Torso + Bridgeon '>' Chest Mark -->
+        <rect x="24" y="41.5" width="24" height="17.5" rx="7.5" fill="url(#lxBody_{{ _lx_role }})" stroke="var(--lx-accent-deep)" stroke-width="1.6"/>
+        <rect x="30.5" y="45" width="11" height="10" rx="3.4" fill="var(--lx-accent)"/>
+        <path d="M34.2 47.4 L38.6 50 L34.2 52.6" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Right Arm -->
+        <g class="lx-arm-r" style="transform-origin:52px 44px">
+          <rect x="48.5" y="42.5" width="8" height="14" rx="4" fill="url(#lxBody_{{ _lx_role }})" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+          <rect x="49.2" y="42.5" width="6.6" height="4.5" rx="2.2" fill="var(--lx-accent)"/>
+        </g>
+
+        <!-- Head Assembly -->
+        <g class="lx-head" style="transform-origin:36px 39px">
+          <g class="lx-antenna" style="transform-origin:36px 13px">
+            <path d="M36 13 Q37.5 7.5 40 4.5" stroke="var(--lx-accent)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="40.5" cy="4.2" r="3.8" fill="var(--lx-glow)" stroke="var(--lx-accent-deep)" stroke-width="1.3"/>
+            <circle cx="39.3" cy="3.1" r="1.1" fill="#ffffff"/>
+          </g>
+          <!-- Headphones -->
+          <rect x="10.5" y="21" width="7" height="14.5" rx="3.5" fill="var(--lx-accent)" stroke="var(--lx-accent-deep)" stroke-width="1.4"/>
+          <rect x="12.5" y="24.2" width="2.4" height="8" rx="1.2" fill="var(--lx-glow)"/>
+          <rect x="54.5" y="21" width="7" height="14.5" rx="3.5" fill="var(--lx-accent)" stroke="var(--lx-accent-deep)" stroke-width="1.4"/>
+          <rect x="57.1" y="24.2" width="2.4" height="8" rx="1.2" fill="var(--lx-glow)"/>
+          <!-- Helmet -->
+          <rect x="16" y="11" width="40" height="31" rx="15" fill="url(#lxHead_{{ _lx_role }})" stroke="var(--lx-accent-deep)" stroke-width="1.6"/>
+          <!-- Visor -->
+          <rect x="20.5" y="18" width="31" height="19" rx="9" fill="var(--lx-visor)" stroke="var(--lx-accent)" stroke-width="1.4"/>
+          <path d="M24 20.5 C29.5 19 41.5 19 47.5 20.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity=".32"/>
+          <!-- Happy Eyes -->
+          <g class="lx-eyes-happy" style="transform-origin:36px 28px">
+            <path d="M27.2 28.8 Q30 24.4 32.8 28.8" stroke="var(--lx-glow)" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M39.2 28.8 Q42 24.4 44.8 28.8" stroke="var(--lx-glow)" stroke-width="2.7" stroke-linecap="round"/>
+          </g>
+          <!-- Joy Jump Eyes (> <) -->
+          <g class="lx-eyes-jump">
+            <path d="M27.2 25.5 L32.2 28 L27.2 30.5" stroke="var(--lx-glow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M44.8 25.5 L39.8 28 L44.8 30.5" stroke="var(--lx-glow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </span>
+    <!-- Foreground paws that rest on the top border while peeking behind the button -->
+    <svg class="lynx-peek-paws" viewBox="0 0 46 12" width="36" height="10" fill="none" aria-hidden="true">
+      <rect x="2" y="1.5" width="12" height="9" rx="4.5" fill="#ffffff" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+      <path d="M6 3 V7 M9.5 3 V7" stroke="var(--lx-accent-deep)" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <rect x="32" y="1.5" width="12" height="9" rx="4.5" fill="#ffffff" stroke="var(--lx-accent-deep)" stroke-width="1.5"/>
+      <path d="M36.5 3 V7 M40 3 V7" stroke="var(--lx-accent-deep)" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+    </svg>
+  </span>
+  <span class="lynx-pill">
+    <span class="lynx-pill-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 5l8 7-8 7"/>
+      </svg>
+    </span>
+    <span class="lynx-pill-div" aria-hidden="true"></span>
+    <span class="lynx-fab-label">Lynx AI</span>
+    <svg class="lynx-pill-spark" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.7 4.1L18 8.8l-4.3 1.7L12 15l-1.7-4.5L6 8.8l4.3-1.7L12 3z"/>
+      <path d="M19 15l.8 1.9L22 17.7l-2.2.8L19 21l-.8-2.5-2.2-.8 2.2-.8L19 15z"/>
+    </svg>
+  </span>
+</button>
+<div class="lynx-drawer" data-lynx-drawer aria-hidden="true">
+  <div class="lynx-drawer-head">
+    <div class="lynx-drawer-title">
+      <span class="lynx-dot"></span>
+      <b>Bridgeon Lynx AI</b>
+      <span class="lynx-mode-chip">{{ _lx_role|capitalize }}{% if _lx_role == 'admin' %} KPI{% endif %} mode</span>
+    </div>
+    <div class="lynx-drawer-actions">
+      <button type="button" class="lynx-icon-btn" data-lynx-expand aria-label="Toggle full width" title="Expand">⤢</button>
+      <button type="button" class="lynx-icon-btn" data-lynx-close aria-label="Close Lynx AI" title="Close">×</button>
+    </div>
+  </div>
+  <iframe class="lynx-frame" data-lynx-frame data-src="/lynx/" allow="microphone" title="Bridgeon Lynx AI Assistant"></iframe>
+</div>

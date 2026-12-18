@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}{{ role_label }} sign in · Bridgeon{% endblock %}
+{% block body %}
+{% set theme_class = 'advisor-theme' if role == 'advisor' else ('admin-theme' if role == 'admin' else 'student-theme') %}
+<div class="auth-shell {{ theme_class }}">
+  <aside class="auth-art">
+    <a class="brand auth-brand" href="{{ url_for('home') }}"><span class="brand-symbol">B</span><span class="brand-word">bridgeon<span>.</span></span></a>
+    <div class="auth-copy">
+      <div class="hero-kicker"><span class="eyebrow-line"></span> {{ role_label|upper }} WORKSPACE</div>
+      {% if role == 'student' %}
+        <h1>Your next skill<br>starts with <span>today.</span></h1>
+        <p>Keep your course plan, weekly topics, attendance, tasks and feedback in view. Small steps become visible progress.</p>
+        <div class="auth-quote-card">“Learn one concept. Practise it. Prove you understand it.”<span>YOUR DAILY LEARNING LOOP</span></div>
+      {% elif role == 'advisor' %}
+        <h1>Guide the work.<br>Grow the <span>people.</span></h1>
+        <p>Your learner portfolio, progress signals and action queue in one focused workspace. Spend less time chasing updates.</p>
+        <div class="auth-quote-card">“A good review does more than score. It gives the next clear step.”<span>ADVISOR PRINCIPLE</span></div>
+      {% else %}
+        <h1>Run the platform.<br>Keep every part <span>moving.</span></h1>
+        <p>Manage access, advisor ownership, course catalogue, programme operations and platform-wide records from one control centre.</p>
+        <div class="auth-quote-card">“Clear ownership. Reliable records. A better learning system.”<span>ADMIN CONTROL CENTRE</span></div>
+      {% endif %}
+    </div>
+    <div class="auth-art-foot">BRIDGEON LEARNING PLATFORM · {{ now.strftime('%Y') }}</div>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-panel-inner">
+      <div class="auth-mobile-brand"><a class="brand" href="{{ url_for('home') }}"><span class="brand-symbol">B</span><span class="brand-word">bridgeon<span>.</span></span></a></div>
+      <a class="auth-back" href="{{ url_for('home') }}">← <span>Back to workspace selection</span></a>
+      <div class="auth-role {% if role == 'advisor' %}advisor-role{% elif role == 'admin' %}admin-role{% endif %}"><span class="auth-role-dot"></span>{{ role_label }} workspace</div>
+      <h2>Welcome back.</h2>
+      <p class="auth-sub">Sign in using the account credentials provided to you.</p>
+
+      <form method="post" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="email">Email address</label>
+        <div class="input-wrap"><span class="input-icon">@</span><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="username" required autofocus></div>
+        <label for="password">Password</label>
+        <div class="input-wrap"><span class="input-icon">●</span><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="password-toggle" data-toggle-password="password">Show</button></div>
+        <label class="auth-remember"><input type="checkbox" name="remember" value="1"><span>Keep me signed in on this device</span></label>
+        <button class="auth-submit" type="submit"><span>Sign in to {{ role_label|lower }} portal</span><span>→</span></button>
+      </form>
+
+      {% if role == 'student' %}
+      <div class="auth-demo-hint"><strong>Demo student access</strong><br>Email: <code>afham.demo@gmail.com</code><br>Password: <code>Afham@2026!</code></div>
+      {% elif role == 'advisor' %}
+      <div class="auth-demo-hint"><strong>Demo advisor access</strong><br>Email: <code>athira.demo@gmail.com</code><br>Password: <code>Athira@2026!</code></div>
+      {% else %}
+      <div class="auth-demo-hint"><strong>Initial administrator access</strong><br>Email: <code>admin@bridgeon.local</code><br>Password: <code>Bridgeon@Admin123!</code><br>Change this password and the SECRET_KEY before deployment.</div>
+      {% endif %}
+
+      <div class="auth-help"><span class="auth-help-icon">i</span><span>Need an account? Students are added by their assigned advisor. Advisor accounts are provisioned by the administrator.</span></div>
+      <div class="auth-footer"><span>© {{ now.year }} Bridgeon</span><span>Secure role-based access</span></div>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Bridgeon · Learning, measured.{% endblock %}
+{% block body %}
+<div class="landing-shell">
+  <header class="public-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Bridgeon home">
+      <span class="brand-symbol">B</span><span class="brand-word">bridgeon<span>.</span></span>
+    </a>
+    <div class="header-right">
+      <span class="header-note">The workspace for learning that moves forward.</span>
+      <a class="admin-entry" href="{{ url_for('login', role='admin') }}">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8-4-1.6-7-5.3-7-9.8V6l7-3z"/>
+          <path d="M9.5 12l1.8 1.8L15 10"/>
+        </svg>
+        <span>Admin Console</span>
+        <span class="admin-entry-arrow">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> BRIDGEON LEARNING PLATFORM</div>
+      <h1>Build skills.<br><span>Show your progress.</span></h1>
+      <p class="hero-description">A connected learning space for students, advisors and the people running the programme. See what matters, act on it, and keep the next milestone moving.</p>
+      <div class="hero-points">
+        <div><span class="point-icon">✓</span> Structured courses with weekly and daily learning goals</div>
+        <div><span class="point-icon">✓</span> Clear attendance, tasks, reviews and fee records</div>
+        <div><span class="point-icon">✓</span> One-to-one guidance between students and advisors</div>
+      </div>
+      <div class="hero-note"><span class="hero-note-dot"></span> Your learning journey, organised in one place.</div>
+    </section>
+
+    <section class="portal-choice" aria-label="Choose your workspace">
+      <div class="choice-topline">
+        <div><div class="section-kicker">SIGN IN TO CONTINUE</div><h2>Choose your workspace</h2></div>
+        <span class="choice-counter">01 — 03</span>
+      </div>
+      <a class="choice-card student" href="{{ url_for('login', role='student') }}">
+        <div class="choice-card-top"><span class="choice-icon">S</span><span class="choice-arrow">↗</span></div>
+        <div class="choice-label">LEARNER WORKSPACE</div>
+        <h3>Student login</h3>
+        <p>Follow your syllabus, complete daily topics, check attendance, submit work and track your reviews.</p>
+        <div class="choice-action"><span>Enter student portal</span><span>→</span></div>
+      </a>
+      <a class="choice-card advisor" href="{{ url_for('login', role='advisor') }}">
+        <div class="choice-card-top"><span class="choice-icon">A</span><span class="choice-arrow">↗</span></div>
+        <div class="choice-label">MENTOR WORKSPACE</div>
+        <h3>Advisor login</h3>
+        <p>Manage your learner roster, record attendance, approve leave, assign tasks and publish review reports.</p>
+        <div class="choice-action"><span>Enter advisor workspace</span><span>→</span></div>
+      </a>
+      <a class="choice-card agent" href="/lynx/">
+        <div class="choice-card-top">
+          <span class="choice-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 56" width="26" height="23" fill="none">
+              <path d="M32 14 Q33 8 35 5" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="35.5" cy="5" r="3.5" fill="#38bdf8"/>
+              <rect x="7" y="21" width="6.5" height="14" rx="3" fill="#60a5fa"/>
+              <rect x="50.5" y="21" width="6.5" height="14" rx="3" fill="#60a5fa"/>
+              <rect x="13" y="12" width="38" height="31" rx="15" fill="#ffffff"/>
+              <rect x="17.5" y="19" width="29" height="18" rx="8.5" fill="#0b1636"/>
+              <path d="M23.5 29.2 Q26.2 25.2 29 29.2" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M35 29.2 Q37.8 25.2 40.5 29.2" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="choice-arrow">↗</span>
+        </div>
+        <div class="choice-label">VOICE &amp; CHAT ASSISTANT</div>
+        <h3>Agent login</h3>
+        <p>Open Bridgeon Lynx AI directly on mobile or desktop without signing into the full portal.</p>
+        <div class="choice-action"><span>Open Lynx AI agent</span><span>→</span></div>
+      </a>
+      <div class="choice-bottom"><span>Protected account access</span><span>Accounts are created by an administrator or advisor.</span></div>
+    </section>
+  </main>
+
+  <footer class="landing-footer"><span>© {{ now.year }} Bridgeon Learning Portal</span><span>Learn with clarity. Grow with evidence.</span></footer>
+</div>
+{% endblock %}

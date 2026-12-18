@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bridgeon Admin · Advisor KPI Performance System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E2B59'/%3E%3Cpath d='M7 22l6-7 4 4 8-10' stroke='%23E8A12F' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin_kpi/assets/styles.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='lynx_fab.css', v='20261218b') }}">
+<style>
+  .admin-actions{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-left:auto}
+  .admin-user-pill{font-size:12px;color:#E2E8F0;background:rgba(255,255,255,.1);padding:6px 11px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .admin-logout-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+  .admin-logout-btn:hover{background:rgba(255,255,255,.18)}
+  @media(max-width:620px){.admin-actions{padding-bottom:8px}}
+</style>
+</head>
+<body class="role-admin">
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M6 22l7-8 4 4 9-11" stroke="#E8A12F" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="eyebrow">EdTech · Advising Operations</div>
+        <h1>Academic Advisor KPI Performance Management System</h1>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Report pages">
+      <button role="tab" data-page="p1" class="on">Executive Dashboard</button>
+      <button role="tab" data-page="p2">Advisor &amp; Team Lead</button>
+      <button role="tab" data-page="p3">Intern Breakdown</button>
+    </nav>
+    <div class="admin-actions">
+      <span class="admin-user-pill">{{ current_user.name }}</span>
+      <form method="post" action="{{ url_for('logout') }}" style="margin:0">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="admin-logout-btn">Sign out</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<section class="filters" id="filters" aria-label="Filters">
+  <div class="filters-in" id="filtersIn"></div>
+</section>
+
+<main id="main">
+  <div class="page on" id="p1"></div>
+  <div class="page" id="p2"></div>
+  <div class="page" id="p3"></div>
+</main>
+
+<footer class="foot"><span id="asOf"></span><span>KPI logic mirrors the original Power BI model · weights: Intern 70% / Advisor 30%</span></footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="busy" class="busy" hidden><div class="spin"></div></div>
+
+{% set role = 'admin' %}
+{% include '_lynx_widget.html' %}
+
+<script src="{{ url_for('static', filename='admin_kpi/assets/vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='admin_kpi/assets/data.js') }}"></script>
+<script src="{{ url_for('static', filename='admin_kpi/assets/engine.js') }}"></script>
+<script src="{{ url_for('static', filename='admin_kpi/assets/app.js') }}"></script>
+<script src="{{ url_for('static', filename='lynx_fab.js', v='20261218b') }}" defer></script>
+</body>
+</html>

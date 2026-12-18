@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <title>{% block title %}Bridgeon Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='20261218c') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='lynx_fab.css', v='20261218b') }}">
+</head>
+<body class="{% block body_class %}public-body{% endblock %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="toast-stack" id="toastStack">
+        {% for category, message in messages %}
+          <div class="toast toast-{{ category }}"><span class="toast-dot"></span><span>{{ message }}</span><button type="button" class="toast-close" aria-label="Dismiss" onclick="this.parentElement.remove()">×</button></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+  <script src="{{ url_for('static', filename='app.js', v='20261218c') }}" defer></script>
+  <script src="{{ url_for('static', filename='lynx_fab.js', v='20261218b') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ code }} · Bridgeon{% endblock %}
+{% block body %}
+<div class="error-page"><a class="brand" href="{{ url_for('home') }}"><span class="brand-symbol">B</span><span class="brand-word">bridgeon<span>.</span></span></a><div class="error-code">{{ code }}</div><h1>Something isn't available.</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('home') }}">Return to homepage →</a></div>
+{% endblock %}

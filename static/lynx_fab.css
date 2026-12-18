@@ -1,0 +1,274 @@
+/* Shared Role-Themed Animated Lynx AI Launcher + Drawer */
+.lynx-fab{
+  --lx-scale: 1;
+  --lx-btn-bg: linear-gradient(135deg,#2144b5 0%,#4860e6 55%,#6e65e2 100%);
+  --lx-btn-rim: rgba(147,197,253,.45);
+  --lx-btn-shadow: rgba(59,91,219,.42);
+  --lx-accent: #2563eb;
+  --lx-accent-deep: #173a9e;
+  --lx-glow: #38bdf8;
+  --lx-visor: #0a1638;
+  --lx-bbl-bg: #ffffff;
+  --lx-bbl-border: rgba(79,102,230,.30);
+  --lx-bbl-txt: #2c389e;
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 1200;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: scale(var(--lx-scale));
+  transform-origin: bottom right;
+}
+
+.role-advisor .lynx-fab,.app-advisor .lynx-fab,.lynx-role-advisor{
+  --lx-btn-bg: linear-gradient(135deg,#0d4a45 0%,#138a78 55%,#22a98f 100%);
+  --lx-btn-rim: rgba(94,234,212,.45);
+  --lx-btn-shadow: rgba(19,138,120,.42);
+  --lx-accent: #0f9482;
+  --lx-accent-deep: #0b594f;
+  --lx-glow: #5eead4;
+  --lx-visor: #062522;
+  --lx-bbl-border: rgba(20,184,166,.34);
+  --lx-bbl-txt: #0b5e54;
+}
+
+.role-admin .lynx-fab,.app-admin .lynx-fab,.lynx-role-admin{
+  --lx-btn-bg: linear-gradient(135deg,#2c1e54 0%,#6645b6 55%,#8d67de 100%);
+  --lx-btn-rim: rgba(216,180,254,.45);
+  --lx-btn-shadow: rgba(102,69,182,.44);
+  --lx-accent: #7c3aed;
+  --lx-accent-deep: #4c1d95;
+  --lx-glow: #d8b4fe;
+  --lx-visor: #160e33;
+  --lx-bbl-border: rgba(139,92,246,.34);
+  --lx-bbl-txt: #5221a8;
+}
+
+/* Prompt speech bubble */
+.lynx-bubble{
+  position: absolute;
+  bottom: 92px;
+  right: 2px;
+  z-index: 6;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--lx-bbl-bg);
+  color: var(--lx-bbl-txt);
+  border: 1.5px solid var(--lx-bbl-border);
+  font: 800 10.5px/1.25 'Manrope','DM Sans',Inter,system-ui,sans-serif;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 20px rgba(15,23,42,.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0,6px,0) scale(.94);
+  transition: opacity .28s ease,transform .28s ease;
+}
+.lynx-bubble.show{
+  opacity: 1;
+  transform: translate3d(0,0,0) scale(1);
+}
+.lynx-bubble::after{
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: var(--lx-bbl-bg);
+  border-right: 1.5px solid var(--lx-bbl-border);
+  border-bottom: 1.5px solid var(--lx-bbl-border);
+  transform: rotate(45deg);
+}
+.lynx-fab.is-open .lynx-bubble{
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Robot stage directly above / behind top edge of pill */
+.lynx-stage{
+  position: relative;
+  z-index: 3;
+  width: 152px;
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -2px;
+  pointer-events: none;
+}
+.lynx-stage.behind{
+  z-index: 1;
+}
+.lynx-bot{
+  position: relative;
+  display: inline-flex;
+  will-change: transform,opacity;
+  transform-origin: center bottom;
+}
+.lynx-bot-svg{
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(15,23,42,.22));
+}
+
+/* Paws gripping top rim in front of pill when peeking */
+.lynx-peek-paws{
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.lynx-stage.peeking .lynx-peek-paws{
+  opacity: 1;
+}
+
+/* Pose-reactive SVG internals */
+.lynx-bot .lx-eyes-jump{ display: none; }
+.lynx-bot.pose-jump .lx-eyes-happy{ display: none; }
+.lynx-bot.pose-jump .lx-eyes-jump{ display: inline; }
+.lynx-bot .lx-fx-jump,.lynx-bot .lx-fx-peek,.lynx-bot .lx-fx-sit,.lynx-bot .lx-fx-dust{ opacity: 0; }
+.lynx-bot.pose-jump .lx-fx-jump{ opacity: 1; }
+.lynx-bot.pose-peek .lx-fx-peek{ opacity: 1; }
+.lynx-bot.pose-sit .lx-fx-sit{ opacity: 1; }
+.lynx-bot.pose-walk .lx-fx-dust{ opacity: .85; }
+.lynx-bot .lx-cape{ opacity: .92; transform-origin: 36px 42px; transition: transform .15s ease; }
+.lynx-bot.pose-walk .lx-cape,.lynx-bot.pose-jump .lx-cape{ opacity: 1; }
+
+/* Main 3D Pill Button with Bridgeon Emblem */
+.lynx-pill{
+  position: relative;
+  z-index: 2;
+  height: 41px;
+  min-width: 152px;
+  padding: 0 15px 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--lx-btn-bg);
+  color: #fff;
+  font: 800 13px/1 'Manrope','DM Sans',Inter,system-ui,sans-serif;
+  letter-spacing: -.015em;
+  border: 1.5px solid var(--lx-btn-rim);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.38),
+    inset 0 -3px 6px rgba(10,18,40,.28),
+    0 10px 26px var(--lx-btn-shadow);
+  transition: transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.lynx-pill-logo{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.28);
+  flex: 0 0 auto;
+}
+.lynx-pill-div{
+  width: 1px;
+  height: 15px;
+  background: rgba(255,255,255,.32);
+  flex: 0 0 auto;
+}
+.lynx-pill-spark{
+  flex: 0 0 auto;
+  opacity: .92;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.45));
+}
+.lynx-fab:hover .lynx-pill{
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.42),
+    inset 0 -3px 6px rgba(10,18,40,.30),
+    0 14px 32px var(--lx-btn-shadow);
+}
+.lynx-fab:active .lynx-pill{
+  transform: translateY(0);
+}
+
+/* Slide-over Lynx AI Drawer */
+.lynx-drawer{
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  width: min(460px,calc(100vw - 28px));
+  z-index: 1300;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(15,23,42,.26);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(24px);
+  transition: opacity .2s ease,transform .2s ease,width .2s ease;
+}
+.lynx-drawer.open{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+.lynx-drawer.expanded{
+  width: min(920px,calc(100vw - 28px));
+}
+.lynx-drawer-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1b2550;
+  color: #fff;
+  flex-shrink: 0;
+}
+.role-advisor .lynx-drawer-head{ background: #10383a; }
+.role-admin .lynx-drawer-head,.app-admin .lynx-drawer-head{ background: #231b42; }
+.lynx-drawer-title{ display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.lynx-dot{ width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
+.lynx-mode-chip{ padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 10px; font-weight: 700; }
+.lynx-drawer-actions{ display: flex; align-items: center; gap: 6px; }
+.lynx-icon-btn{ width: 28px; height: 28px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.lynx-icon-btn:hover{ background: rgba(255,255,255,.22); }
+.lynx-frame{ flex: 1; width: 100%; height: 100%; border: 0; background: #f8fafc; }
+
+/* Responsive screen size adjustments */
+@media (max-width: 1024px){
+  .lynx-fab{ --lx-scale: 0.92; right: 16px; bottom: 16px; }
+}
+@media (max-width: 620px){
+  .lynx-fab{ --lx-scale: 0.85; right: 12px; bottom: 12px; }
+  .lynx-drawer{ top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; }
+  .page-content, #main{ padding-bottom: 84px; }
+}
+@media (max-width: 400px){
+  .lynx-fab{ --lx-scale: 0.78; right: 8px; bottom: 10px; }
+  .lynx-bubble{ max-width: 175px; font-size: 10px; }
+}
+@media (max-height: 500px){
+  .lynx-fab{ --lx-scale: 0.78; right: 12px; bottom: 8px; }
+}
