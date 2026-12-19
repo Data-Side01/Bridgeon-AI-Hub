@@ -24,7 +24,7 @@ The database is seeded automatically the first time the application starts. All 
 |---|---|---|---|
 | Student | Afham | `afham.demo@gmail.com` | `Afham@2026!` |
 | Advisor | Athira Santhosh | `athira.demo@gmail.com` | `Athira@2026!` |
-| Admin | Bridgeon Administrator | `admin@bridgeon.local` | `Bridgeon@Admin123!` |
+| Admin | Bridgeon Administrator | `admin.kpi@bridgeon.local` | `Bridgeon@KPI2026!` |
 
 
 ### Additional demo student accounts
